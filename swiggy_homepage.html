@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swiggy – Order Food Online</title>
+ 
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+ 
+  <style>
+    :root {
+      --swiggy-orange: #FC8019;
+      --swiggy-dark:   #282C3F;
+      --swiggy-gray:   #686B78;
+      --swiggy-light:  #F5F5F5;
+    }
+    body { font-family: 'Poppins', sans-serif; color: var(--swiggy-dark); }
+ 
+    /* ── Navbar ── */
+    .navbar { box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    .navbar-brand img { height: 36px; }
+    .btn-orange {
+      background: var(--swiggy-orange);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+    }
+    .btn-orange:hover { background: #e5711a; color: #fff; }
+ 
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #fff8f3 0%, #fff 60%, #ffe8d5 100%);
+      min-height: 92vh;
+      padding-top: 80px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--swiggy-dark);
+    }
+    .hero-title span { color: var(--swiggy-orange); }
+    .search-wrapper {
+      background: #fff;
+      border: 2px solid var(--swiggy-orange);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .search-wrapper input {
+      border: none;
+      outline: none;
+      font-size: .95rem;
+      color: var(--swiggy-dark);
+    }
+    .search-wrapper input::placeholder { color: #aaa; }
+    .hero-badge {
+      display: inline-block;
+      background: #fff3e8;
+      color: var(--swiggy-orange);
+      font-size: .78rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: .5px;
+    }
+    .hero-img-wrap { position: relative; }
+    .hero-img-wrap img { border-radius: 24px; width: 100%; max-width: 520px; }
+    .float-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+      padding: 12px 18px;
+      font-size: .82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .float-card.top-left  { top: -18px; left: -24px; }
+    .float-card.bot-right { bottom: -18px; right: -24px; animation-delay: 1.5s; }
+    .float-card .icon-wrap {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+ 
+    /* ── Stats ── */
+    .stats-band {
+      background: var(--swiggy-dark);
+      color: #fff;
+    }
+    .stat-item h3 { font-size: 2.2rem; font-weight: 800; color: var(--swiggy-orange); margin: 0; }
+    .stat-item p  { font-size: .82rem; color: #aaa; margin: 0; }
+ 
+    /* ── Section headings ── */
+    .section-label {
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--swiggy-orange);
+    }
+    .section-title { font-weight: 800; font-size: 1.9rem; }
+ 
+    /* ── Category cards ── */
+    .cat-card {
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .25s, box-shadow .25s;
+      border: none;
+    }
+    .cat-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+    .cat-card .card-img-top { height: 140px; object-fit: cover; }
+    .cat-card .card-body    { background: var(--swiggy-light); }
+    .cat-card .card-title   { font-weight: 700; font-size: .9rem; margin: 0; }
+ 
+    /* ── Restaurant cards ── */
+    .rest-card {
+      border: none;
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform .25s, box-shadow .25s;
+      cursor: pointer;
+    }
+    .rest-card:hover { transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,.13); }
+    .rest-card .card-img-top { height: 180px; object-fit: cover; }
+    .rest-badge {
+      position: absolute;
+      bottom: 10px; left: 10px;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .rating-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+    .rest-card .card-body { background: #fff; }
+    .rest-card .card-title { font-weight: 700; font-size: 1rem; margin-bottom: 2px; }
+    .rest-meta { font-size: .78rem; color: var(--swiggy-gray); }
+ 
+    /* ── How it works ── */
+    .step-icon {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #fff3e8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: var(--swiggy-orange);
+      margin: 0 auto 20px;
+    }
+    .step-card {
+      border: none;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      text-align: center;
+    }
+ 
+    /* ── Offers banner ── */
+    .offer-banner {
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FC8019 0%, #ff5722 100%);
+      color: #fff;
+      overflow: hidden;
+    }
+    .offer-banner h2 { font-size: 2.2rem; font-weight: 800; }
+ 
+    /* ── App section ── */
+    .app-section { background: var(--swiggy-light); border-radius: 24px; }
+    .app-section h2 { font-weight: 800; font-size: 2rem; }
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--swiggy-dark);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 22px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .88rem;
+      transition: background .2s;
+    }
+    .store-btn:hover { background: #3a3f55; color: #fff; }
+    .store-btn i { font-size: 1.6rem; }
+ 
+    /* ── Testimonials ── */
+    .testi-card {
+      border: none;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    }
+    .testi-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .stars { color: var(--swiggy-orange); font-size: .85rem; }
+ 
+    /* ── Footer ── */
+    footer { background: var(--swiggy-dark); color: #aaa; font-size: .85rem; }
+    footer h6 { color: #fff; font-weight: 700; font-size: .9rem; margin-bottom: 16px; }
+    footer a  { color: #aaa; text-decoration: none; display: block; margin-bottom: 8px; }
+    footer a:hover { color: var(--swiggy-orange); }
+    .footer-brand { font-size: 1.6rem; font-weight: 800; color: var(--swiggy-orange); }
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: #3a3f55;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .social-icon:hover { background: var(--swiggy-orange); color: #fff; }
+ 
+    /* scrollbar hide for horizontal scroll */
+    .scroll-x { overflow-x: auto; scrollbar-width: none; }
+    .scroll-x::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body>
+ 
+<!-- ══════════════ NAVBAR ══════════════ -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top py-2">
+  <div class="container">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold fs-3 text-warning" href="#">
+      <span style="color:var(--swiggy-orange)">swiggy</span>
+    </a>
+ 
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+ 
+    <div class="collapse navbar-collapse" id="navMenu">
+      <!-- Location -->
+      <div class="d-flex align-items-center me-3 ms-lg-4 border rounded-pill px-3 py-1" style="cursor:pointer">
+        <i class="bi bi-geo-alt-fill text-warning me-2"></i>
+        <span class="fw-semibold" style="font-size:.88rem">Hyderabad, India</span>
+        <i class="bi bi-chevron-down ms-2" style="font-size:.75rem;color:var(--swiggy-orange)"></i>
+      </div>
+ 
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#">Explore</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#">Swiggy One</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#">Partner with us</a></li>
+        <li class="nav-item"><a class="nav-link fw-semibold" href="#">Get the App</a></li>
+        <li class="nav-item">
+          <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold" style="font-size:.88rem">Sign In</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="btn btn-orange rounded-pill px-4" style="font-size:.88rem">Order Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+ 
+ 
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero d-flex align-items-center">
+  <div class="container py-5">
+    <div class="row align-items-center g-5">
+ 
+      <!-- Left -->
+      <div class="col-lg-6">
+        <span class="hero-badge">🚀 30-min delivery guaranteed</span>
+        <h1 class="hero-title mb-4">
+          Order food &amp; groceries.<br/>
+          Delivered <span>fast &amp; fresh</span><br/>
+          to your door.
+        </h1>
+        <p class="text-muted mb-4" style="font-size:1rem;max-width:480px;">
+          Discover the best restaurants, cafes, and stores near you. Real-time tracking, zero compromise on taste.
+        </p>
+ 
+        <!-- Search bar -->
+        <div class="search-wrapper d-flex align-items-center px-3 py-2 mb-4 shadow-sm">
+          <i class="bi bi-geo-alt-fill me-2" style="color:var(--swiggy-orange);font-size:1.1rem"></i>
+          <input type="text" class="form-control border-0 shadow-none p-0 me-2" placeholder="Enter your delivery location…" style="font-size:.95rem"/>
+          <button class="btn btn-orange rounded-3 px-4 py-2">Find Food</button>
+        </div>
+ 
+        <!-- Chips -->
+        <div class="d-flex flex-wrap gap-2">
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🍕 Pizza</span>
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🍔 Burgers</span>
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🍣 Sushi</span>
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🥗 Salads</span>
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🍜 Noodles</span>
+          <span class="badge rounded-pill bg-white border text-dark fw-normal px-3 py-2" style="font-size:.82rem">🧁 Desserts</span>
+        </div>
+      </div>
+ 
+      <!-- Right – illustration -->
+      <div class="col-lg-6 text-center">
+        <div class="hero-img-wrap d-inline-block position-relative">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80"
+               alt="Delicious food" class="shadow-lg"/>
+ 
+          <!-- Floating cards -->
+          <div class="float-card top-left">
+            <div class="icon-wrap" style="background:#fff3e8">⏱️</div>
+            <div>
+              <div style="font-size:.82rem;color:var(--swiggy-gray)">Delivery Time</div>
+              <div style="color:var(--swiggy-dark)">28 minutes</div>
+            </div>
+          </div>
+ 
+          <div class="float-card bot-right">
+            <div class="icon-wrap" style="background:#e8f5e9">⭐</div>
+            <div>
+              <div style="font-size:.82rem;color:var(--swiggy-gray)">Average Rating</div>
+              <div style="color:var(--swiggy-dark)">4.8 / 5.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ STATS BAND ══════════════ -->
+<div class="stats-band py-5">
+  <div class="container">
+    <div class="row text-center g-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h3>500+</h3>
+          <p>Cities Served</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h3>2L+</h3>
+          <p>Restaurant Partners</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h3>30 min</h3>
+          <p>Avg. Delivery Time</p>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-item">
+          <h3>10Cr+</h3>
+          <p>Happy Customers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+ 
+<!-- ══════════════ CATEGORIES ══════════════ -->
+<section class="py-6 bg-white" style="padding:80px 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Explore</span>
+      <h2 class="section-title mt-1">What's on your mind?</h2>
+    </div>
+ 
+    <div class="row g-3">
+      <!-- Category 1 -->
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&q=80" class="card-img-top" alt="Pizza"/>
+          <div class="card-body py-2">
+            <p class="card-title">Pizza</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=300&q=80" class="card-img-top" alt="Burgers"/>
+          <div class="card-body py-2">
+            <p class="card-title">Burgers</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1580822184713-fc5400e7fe10?w=300&q=80" class="card-img-top" alt="Biryani"/>
+          <div class="card-body py-2">
+            <p class="card-title">Biryani</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=300&q=80" class="card-img-top" alt="Desserts"/>
+          <div class="card-body py-2">
+            <p class="card-title">Desserts</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&q=80" class="card-img-top" alt="Healthy"/>
+          <div class="card-body py-2">
+            <p class="card-title">Healthy</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-sm-4 col-md-2">
+        <div class="card cat-card text-center">
+          <img src="https://images.unsplash.com/photo-1497888329096-51c27beff665?w=300&q=80" class="card-img-top" alt="Sushi"/>
+          <div class="card-body py-2">
+            <p class="card-title">Sushi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ OFFER BANNER ══════════════ -->
+<section class="py-5" style="background:var(--swiggy-light)">
+  <div class="container">
+    <div class="offer-banner p-5 shadow-lg">
+      <div class="row align-items-center g-4">
+        <div class="col-md-7">
+          <span class="badge bg-white text-warning fw-bold px-3 py-2 mb-3">LIMITED TIME</span>
+          <h2 class="mb-2">Get 40% OFF your first order!</h2>
+          <p class="opacity-75 mb-4">Use code <strong>SWIGGY40</strong> at checkout. Valid on orders above ₹299.</p>
+          <a href="#" class="btn bg-white fw-bold px-5 py-2 rounded-pill" style="color:var(--swiggy-orange)">
+            Order Now &nbsp;<i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+        <div class="col-md-5 text-center">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=400&q=80"
+               alt="Offer" class="img-fluid rounded-4" style="max-height:220px;object-fit:cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ TOP RESTAURANTS ══════════════ -->
+<section class="py-5 bg-white" style="padding:80px 0">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+      <div>
+        <span class="section-label">Near You</span>
+        <h2 class="section-title mt-1 mb-0">Top Picks in Hyderabad</h2>
+      </div>
+      <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-semibold" style="font-size:.85rem">See All</a>
+    </div>
+ 
+    <div class="row g-4">
+      <!-- Restaurant 1 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card rest-card shadow-sm">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" class="card-img-top" alt="Restaurant"/>
+            <span class="rest-badge">🕐 25 mins</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">The Grand Feast</h5>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="rating-chip"><i class="bi bi-star-fill"></i> 4.7</span>
+              <span class="rest-meta">• North Indian, Chinese</span>
+            </div>
+            <p class="rest-meta mb-0">₹300 for two &nbsp;•&nbsp; 2.1 km away</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Restaurant 2 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card rest-card shadow-sm">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&q=80" class="card-img-top" alt="Restaurant"/>
+            <span class="rest-badge">🕐 30 mins</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Pizza Republic</h5>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="rating-chip"><i class="bi bi-star-fill"></i> 4.5</span>
+              <span class="rest-meta">• Italian, Pizza</span>
+            </div>
+            <p class="rest-meta mb-0">₹450 for two &nbsp;•&nbsp; 1.4 km away</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Restaurant 3 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card rest-card shadow-sm">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&q=80" class="card-img-top" alt="Restaurant"/>
+            <span class="rest-badge">🕐 20 mins</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Burger Barn</h5>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="rating-chip"><i class="bi bi-star-fill"></i> 4.6</span>
+              <span class="rest-meta">• Burgers, Fast Food</span>
+            </div>
+            <p class="rest-meta mb-0">₹250 for two &nbsp;•&nbsp; 0.9 km away</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- Restaurant 4 -->
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="card rest-card shadow-sm">
+          <div class="position-relative">
+            <img src="https://images.unsplash.com/photo-1530554764233-e79e16c91d08?w=400&q=80" class="card-img-top" alt="Restaurant"/>
+            <span class="rest-badge">🕐 35 mins</span>
+          </div>
+          <div class="card-body">
+            <h5 class="card-title">Sakura Kitchen</h5>
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <span class="rating-chip"><i class="bi bi-star-fill"></i> 4.8</span>
+              <span class="rest-meta">• Japanese, Sushi</span>
+            </div>
+            <p class="rest-meta mb-0">₹700 for two &nbsp;•&nbsp; 3.2 km away</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ HOW IT WORKS ══════════════ -->
+<section class="py-5" style="background:var(--swiggy-light);padding:80px 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Simple Steps</span>
+      <h2 class="section-title mt-1">How Swiggy Works</h2>
+    </div>
+ 
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4">
+        <div class="card step-card p-4 h-100">
+          <div class="step-icon">📍</div>
+          <h5 class="fw-bold mb-2">Choose Location</h5>
+          <p class="text-muted" style="font-size:.88rem">Enter your delivery address and discover hundreds of options around you.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card step-card p-4 h-100">
+          <div class="step-icon">🛒</div>
+          <h5 class="fw-bold mb-2">Pick Your Food</h5>
+          <p class="text-muted" style="font-size:.88rem">Browse menus, check ratings, apply offers and add items to your cart.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card step-card p-4 h-100">
+          <div class="step-icon">🛵</div>
+          <h5 class="fw-bold mb-2">Fast Delivery</h5>
+          <p class="text-muted" style="font-size:.88rem">Our delivery partners race to your door. Track your order live on the map.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ TESTIMONIALS ══════════════ -->
+<section class="py-5 bg-white" style="padding:80px 0">
+  <div class="container">
+    <div class="text-center mb-5">
+      <span class="section-label">Reviews</span>
+      <h2 class="section-title mt-1">What Our Customers Say</h2>
+    </div>
+ 
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card testi-card p-4 h-100">
+          <div class="stars mb-2">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="text-muted mb-4" style="font-size:.88rem">"Swiggy never disappoints! Food arrives hot, packaging is great and the delivery time is almost always under 30 minutes. Absolutely love it!"</p>
+          <div class="d-flex align-items-center gap-3 mt-auto">
+            <img src="https://i.pravatar.cc/80?img=12" class="testi-avatar" alt="User"/>
+            <div>
+              <div class="fw-bold" style="font-size:.9rem">Priya Sharma</div>
+              <div class="text-muted" style="font-size:.78rem">Hyderabad</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="col-md-4">
+        <div class="card testi-card p-4 h-100">
+          <div class="stars mb-2">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+          </div>
+          <p class="text-muted mb-4" style="font-size:.88rem">"The Swiggy One membership is a game changer. Free delivery every single time and exclusive discounts. Totally worth the subscription!"</p>
+          <div class="d-flex align-items-center gap-3 mt-auto">
+            <img src="https://i.pravatar.cc/80?img=33" class="testi-avatar" alt="User"/>
+            <div>
+              <div class="fw-bold" style="font-size:.9rem">Arjun Reddy</div>
+              <div class="text-muted" style="font-size:.78rem">Bengaluru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="col-md-4">
+        <div class="card testi-card p-4 h-100">
+          <div class="stars mb-2">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+          <p class="text-muted mb-4" style="font-size:.88rem">"Instamart is brilliant for groceries. Delivered in 10 minutes flat! Best app for both food and everyday essentials. Highly recommend."</p>
+          <div class="d-flex align-items-center gap-3 mt-auto">
+            <img src="https://i.pravatar.cc/80?img=47" class="testi-avatar" alt="User"/>
+            <div>
+              <div class="fw-bold" style="font-size:.9rem">Meera Nair</div>
+              <div class="text-muted" style="font-size:.78rem">Mumbai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ APP DOWNLOAD ══════════════ -->
+<section class="py-5" style="background:var(--swiggy-light)">
+  <div class="container">
+    <div class="app-section p-5 shadow-sm">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="section-label">Mobile App</span>
+          <h2 class="mt-1 mb-3">Download the Swiggy App</h2>
+          <p class="text-muted mb-4" style="font-size:.95rem">Get exclusive app-only deals, track your orders live, and enjoy the fastest checkout. Available on iOS &amp; Android.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#" class="store-btn">
+              <i class="bi bi-apple"></i>
+              <div>
+                <div style="font-size:.68rem;opacity:.7;font-weight:400">Download on the</div>
+                <div>App Store</div>
+              </div>
+            </a>
+            <a href="#" class="store-btn">
+              <i class="bi bi-google-play"></i>
+              <div>
+                <div style="font-size:.68rem;opacity:.7;font-weight:400">Get it on</div>
+                <div>Google Play</div>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=500&q=80"
+               alt="App" class="img-fluid rounded-4 shadow" style="max-height:300px;object-fit:cover"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+ 
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="pt-5 pb-3">
+  <div class="container">
+    <div class="row g-5 mb-4">
+      <!-- Brand -->
+      <div class="col-lg-3 col-md-6">
+        <div class="footer-brand mb-3">swiggy</div>
+        <p style="font-size:.83rem;color:#888;max-width:220px;">
+          Order food, groceries &amp; more from top restaurants delivered to your doorstep.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+ 
+      <!-- Company -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Company</h6>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+        <a href="#">Press</a>
+        <a href="#">Investor Relations</a>
+      </div>
+ 
+      <!-- Contact -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Contact</h6>
+        <a href="#">Help &amp; Support</a>
+        <a href="#">Partner with Us</a>
+        <a href="#">Ride with Us</a>
+        <a href="#">Swiggy One</a>
+      </div>
+ 
+      <!-- Legal -->
+      <div class="col-lg-2 col-md-6 col-6">
+        <h6>Legal</h6>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+ 
+      <!-- App links -->
+      <div class="col-lg-3 col-md-6">
+        <h6>Get the App</h6>
+        <a href="#" class="store-btn mb-3" style="display:inline-flex;max-width:180px">
+          <i class="bi bi-apple"></i>
+          <div>
+            <div style="font-size:.64rem;opacity:.6;font-weight:400">Download on the</div>
+            <div style="font-size:.85rem">App Store</div>
+          </div>
+        </a><br/>
+        <a href="#" class="store-btn" style="display:inline-flex;max-width:180px">
+          <i class="bi bi-google-play"></i>
+          <div>
+            <div style="font-size:.64rem;opacity:.6;font-weight:400">Get it on</div>
+            <div style="font-size:.85rem">Google Play</div>
+          </div>
+        </a>
+      </div>
+    </div>
+ 
+    <hr style="border-color:#3a3f55"/>
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center py-2 gap-2">
+      <p class="mb-0" style="font-size:.8rem">© 2025 Swiggy Limited. All rights reserved.</p>
+      <p class="mb-0" style="font-size:.8rem">Made with ❤️ in India</p>
+    </div>
+  </div>
+</footer>
+ 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
